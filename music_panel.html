@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blob Grid · Magenta RT2</title>
+<style>
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#27232d;background:#f7f6fa;--accent:#9237b0;--line:#e7e1eb;--muted:#766d80}*{box-sizing:border-box}body{margin:0}main{max-width:1390px;margin:auto;padding:25px 32px 45px}h1{font-size:28px;margin:30px 0 10px}h2{font-size:15px;margin:0}p{line-height:1.6}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:9px 14px;background:white;color:inherit}button:hover{border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}.primary{background:var(--accent);color:white;border-color:var(--accent)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #cba2df;outline-offset:2px}.topbar,.actions,.panel-head{display:flex;gap:10px;align-items:center;justify-content:space-between}.brand{font-weight:750;font-size:19px}.brand span{font-weight:400;color:var(--muted)}.intro,.hint,small{color:var(--muted);font-size:12px}.intro{font-size:14px;margin-bottom:25px}.workspace{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}.panel,.status-strip,details{border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden}.panel-head{padding:19px 21px;border-bottom:1px solid var(--line)}fieldset{border:0;margin:0;padding:0;min-width:0}.row-number{font-size:11px;color:var(--muted)}textarea{width:100%;min-height:65px;resize:vertical;border:1px solid var(--line);border-radius:6px;padding:10px;background:#fcfbfd;line-height:1.5;font-size:13px}input[type=range]{accent-color:var(--accent);width:100%}input[type=checkbox]{accent-color:var(--accent)}.error{color:#be384c!important}.camera-surface{position:relative;width:100%;aspect-ratio:4/3;background:#20252d;overflow:hidden;touch-action:none}.preview-image{width:100%;height:100%;object-fit:fill;display:block}.preview-empty{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;color:#b9b1c0;font-size:13px}.selection-box{position:absolute;border:2px solid #db95f0;background:#ac5bca30;pointer-events:none}.selecting{cursor:crosshair}.camera-controls{padding:14px 17px;display:flex;justify-content:space-between;gap:8px}.camera-meta{font-size:10px;color:var(--muted)}#camera-help{margin:0;padding:0 17px 15px}.status-strip{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr)}.metric{padding:20px;border-right:1px solid var(--line);min-height:110px}.metric:last-child{border:0}.metric-label{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}.metric-value{font-size:14px;margin:11px 0 7px}.state-badge{font-size:12px;color:var(--accent);font-weight:600}details{margin-top:18px}summary{padding:18px 21px;cursor:pointer;font-size:13px}.advanced{padding:0 21px 21px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.control{margin:14px 0}.control label{font-size:12px;display:flex;justify-content:space-between;margin:0 0 8px}.control select{width:100%;border:1px solid var(--line);border-radius:5px;padding:7px;background:white}.stats{padding:0 21px 20px;display:flex;gap:25px;flex-wrap:wrap;font-size:12px}.visually-hidden{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden}[hidden]{display:none!important}.footer{font-size:11px;color:var(--muted);margin-top:25px}.camera-controls button{font-size:12px}.topbar{flex-wrap:wrap}.actions{justify-content:start;flex-wrap:wrap}
+@media(max-width:1000px){.column-head,.prompt-row{grid-template-columns:18px minmax(100px,1fr) 80px 60px;gap:9px}.workspace{grid-template-columns:1.2fr 1fr;gap:16px}main{padding:22px}}
+@media(max-width:780px){.workspace{grid-template-columns:1fr}.status-strip{grid-template-columns:1fr}.metric{border-right:0;border-bottom:1px solid var(--line)}.advanced{grid-template-columns:1fr}h1{font-size:25px}}
+@media(max-width:430px){main{padding:17px 12px 30px}textarea{font-size:12px;padding:8px}.topbar .actions button{padding:8px 11px}.brand{font-size:17px}.panel-head{padding:16px}.panel-head small{max-width:145px;text-align:right}}
+
+:root{color:#e9edf4;background:#10151d;--accent:#b1f073;--line:#303a48;--muted:#a8b4c5}
+main{max-width:1500px;padding:25px 32px 40px}.brand{letter-spacing:-.03em}h1{font-size:38px;letter-spacing:-.04em;margin-bottom:8px}.intro{max-width:850px;color:#a8b4c5}.workspace{grid-template-columns:1.2fr 1fr;gap:24px}.panel,.status-strip,details{background:#19212d;border-color:var(--line);border-radius:16px}.panel-head{padding:18px 20px}.panel-head h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em}.primary{color:#14200d;background:var(--accent)}button{background:#222d3c;color:#edf2f7;border-color:#3e4b5d}button:hover{border-color:#b1f073}textarea{min-height:78px}.state-badge{color:var(--accent)}.grid-controls{padding:0 17px;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:14px}.key-strip{padding:6px 17px 18px;display:flex;gap:3px;overflow:auto}.key{display:flex;align-items:end;justify-content:center;min-width:27px;flex:1;height:48px;background:#dce3ed;color:#253044;border-radius:3px;font-size:10px;padding-bottom:6px}.key.held{background:#b1f073;color:#182510;box-shadow:0 0 14px #b1f07355}.metric-value{font-size:18px}.status-strip{margin-top:24px}.midi-notice{padding:14px 18px;background:#273b24;border:1px solid #5e8150;border-radius:10px;font-size:14px}.selection-box{border-color:#b1f073;background:#b1f07322}.error{color:#ff9c9c!important}
+@media(max-width:1000px){main{padding:20px}.workspace{grid-template-columns:1fr 1fr;gap:16px}}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}h1{font-size:30px}.status-strip,.advanced{grid-template-columns:1fr}.metric{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:430px){main{padding:17px 12px}.key{min-width:22px}.grid-controls{gap:8px}}
+.status-strip,.advanced{grid-template-columns:repeat(2,minmax(0,1fr))}.jam-instructions{padding:0 21px 21px;font-size:14px;line-height:1.7}.jam-instructions code{display:block;padding:12px;background:#10151d;border-radius:6px;overflow-wrap:anywhere}.jam-instructions strong{color:var(--accent)}@media(max-width:800px){.status-strip,.advanced{grid-template-columns:1fr}}
+</style></head><body><main>
+<header class="topbar"><div class="brand">Blob Grid <span id="brand-route">/ MRT2 Jam</span></div><div class="actions"><button id="play" class="primary" disabled>Play</button><button id="mute">Mute</button></div></header>
+<h1>Your camera is a keyboard.</h1><p class="intro">Select an object and move it between the labeled cells. Hold a cell to sustain its MIDI note.</p>
+<div class="workspace">
+<section class="panel camera-panel"><div class="panel-head"><h2>01 / Play the grid</h2><div class="camera-meta"><span id="tracker-kind">CSRT + GrabCut</span> · <span id="tracker-fps">— fps</span></div></div><div class="camera-surface" id="camera-surface"><div id="preview-empty" class="preview-empty"><span id="preview-message">Waiting for camera</span></div><img id="camera-preview" class="preview-image" alt="Live OpenCV object tracking" hidden><div id="selection-box" class="selection-box" hidden></div></div><div class="camera-controls"><div class="actions"><button id="select-object" disabled>Select object</button><button id="clear-object">Clear</button></div><span class="hint" id="tracking-status">Waiting</span></div><p id="camera-help" class="hint">Select object → draw a tight box → press Play. Notes ascend left to right, starting in the bottom row.</p>
+<div class="grid-controls"><div class="control"><label for="grid_rows">Rows</label><select id="grid_rows" data-edit><option>1</option><option>2</option><option>3</option><option>4</option></select></div><div class="control"><label for="grid_cols">Columns</label><select id="grid_cols" data-edit><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div><div class="control"><label for="grid_octave">Starting octave</label><select id="grid_octave" data-edit><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
+<div class="key-strip" id="key-strip" aria-label="Mapped notes"></div><div id="grid-save" class="camera-controls"><button id="save-grid" type="button">Save grid</button><span id="grid-save-status" class="hint" role="status">Save to apply changes.</span></div><p id="midi-events" class="hint" role="status" style="padding:0 17px"></p></section>
+<section id="jam-instrument" class="panel"><div class="panel-head"><h2>02 / MRT2 Jam</h2></div><div class="jam-instructions"><p><strong>MRT2 Jam makes the sound.</strong> This camera is its MIDI keyboard controller.</p><p>Keep Jam’s piano visible next to this window. Select your object, then move it between the labeled regions. Entering D4 presses D4; moving to A4 releases D4 and presses A4. Hold a region to hold its key.</p><p>Choose your model, sound and musical style inside Jam. Wait for its model to load and press Play there if needed.</p><p>Pause notes, Mute notes and Clear release the controller’s keys. Jam can continue its own accompaniment after keys are released.</p><p>To stop the controller and all Jam sound:</p><code>bash magenta-midi.sh --stop</code></div></section>
+</div>
+<div class="status-strip">
+  <div class="metric"><div class="metric-label">MIDI output</div><div id="performance-status" class="metric-value" role="status">Connecting</div><div id="connection-title" class="hint"></div></div>
+  <div class="metric"><div class="metric-label">Selected key</div><div id="mapping-values" class="metric-value">No key held</div></div>
+</div>
+<details id="advanced-settings"><summary id="advanced-title">Grid response, key and scale</summary><div class="advanced"><section><h2>Key & scale</h2><div class="control"><label for="tonic">Key</label><select id="tonic" data-edit><option>C</option><option>C#</option><option>D</option><option>Eb</option><option>E</option><option>F</option><option>F#</option><option>G</option><option>Ab</option><option>A</option><option>Bb</option><option>B</option></select></div><div class="control"><label for="scale">Scale</label><select id="scale" data-edit><option value="major">Major</option><option value="minor">Minor</option><option value="dorian">Dorian</option><option value="mixolydian">Mixolydian</option><option value="pentatonic">Pentatonic</option></select></div></section><section><h2>Tracking response</h2><div class="control"><label for="grid_dwell_ms">Cell dwell (ms) <output id="grid_dwell_ms-value"></output></label><input id="grid_dwell_ms" type="range" min="0" max="300" step="10" data-edit></div><div class="control"><label for="grid_hysteresis">Boundary tolerance <output id="grid_hysteresis-value"></output></label><input id="grid_hysteresis" type="range" min="0" max=".25" step=".01" data-edit></div></section></div></details>
+</main><script>
+const byId = id => document.getElementById(id);
+async function request(path,options){const response=await fetch(path,{cache:'no-store',...options});const result=await response.json();if(!response.ok)throw Error(result.error||'Request failed');return result;}
+const post=(path,value)=>request(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)});
+function drawKeys(grid){const strip=byId('key-strip');if(!grid?.cells)return;const key=grid.cells.map(c=>c.pitch).join(',');if(strip.dataset.key!==key){strip.replaceChildren(...[...grid.cells].sort((a,b)=>a.pitch-b.pitch).map(c=>{const el=document.createElement('span');el.className='key';el.dataset.index=c.index;el.textContent=c.label;return el;}));strip.dataset.key=key;}for(const el of strip.children)el.classList.toggle('held',Number(el.dataset.index)===grid.active_cell);}
+function noteName(p){return ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'][p%12]+(Math.floor(p/12)-1);}
+
+const fields = ['tonic', 'scale', 'grid_rows', 'grid_cols', 'grid_octave', 'grid_dwell_ms', 'grid_hysteresis'];
+let loaded = false, saving = false, dirty = false, savedRevision = 0, outputMuted = false, playing = false;
+
+function message(value, error = false) {
+  const label = byId('grid-save-status');
+  label.textContent = value;
+  label.classList.toggle('error', error);
+}
+function drawRanges() {
+  byId('grid_dwell_ms-value').textContent = byId('grid_dwell_ms').value;
+  byId('grid_hysteresis-value').textContent = Number(byId('grid_hysteresis').value).toFixed(2);
+}
+function populate(settings) {
+  for (const name of fields) byId(name).value = settings[name];
+  drawRanges();
+}
+async function save() {
+  if (!loaded || saving) return false;
+  const values = Object.fromEntries(fields.map(name => [name,
+    name === 'tonic' || name === 'scale' ? byId(name).value : Number(byId(name).value)]));
+  saving = true;
+  byId('save-grid').disabled = true;
+  try {
+    const result = await post('/settings', values);
+    savedRevision = result.settings_revision;
+    dirty = false;
+    message('Grid saved.');
+    return true;
+  } catch (error) {
+    message('Could not save: ' + error.message, true);
+    return false;
+  } finally {
+    saving = false;
+    byId('save-grid').disabled = false;
+  }
+}
+document.querySelectorAll('[data-edit]').forEach(field => field.addEventListener('input', () => {
+  dirty = true;
+  drawRanges();
+  message('Unsaved changes');
+}));
+byId('save-grid').addEventListener('click', save);
+byId('play').addEventListener('click', async () => {
+  try {
+    if (!playing && dirty && !await save()) return;
+    playing = (await post('/performance', {action: playing ? 'pause' : 'play'})).action === 'play';
+    drawTransport();
+  } catch (error) {
+    message(error.message, true);
+  }
+});
+byId('mute').addEventListener('click', async () => {
+  try {
+    outputMuted = (await post('/playback', {muted: !outputMuted})).muted;
+    drawTransport();
+  } catch (error) {
+    message(error.message, true);
+  }
+});
+function drawTransport() {
+  byId('play').textContent = playing ? 'Pause notes' : 'Resume notes';
+  byId('mute').textContent = outputMuted ? 'Unmute notes' : 'Mute notes';
+}
+async function poll() {
+  try {
+    const state = await request('/controls');
+    const runtime = state.runtime || {};
+    if (loaded && !dirty && !saving && state.settings_revision !== savedRevision) {
+      populate(state.magenta);
+      savedRevision = state.settings_revision;
+    }
+    playing = state.transport?.action === 'play';
+    outputMuted = !!state.output_muted;
+    drawTransport();
+    const notes = runtime.active_notes || [];
+    const attacks = (runtime.recent_events || []).filter(event => event.type === 'note_on');
+    byId('connection-title').textContent = runtime.error || runtime.backend || 'Camera preview';
+    byId('performance-status').textContent = runtime.error ? 'MIDI error' :
+      !runtime.midi_port ? 'Camera preview' : !playing ? 'MIDI paused' : outputMuted ? 'MIDI muted' :
+      notes.length ? 'Sending ' + notes.map(noteName).join(' + ') : 'Waiting for a note';
+    byId('mapping-values').textContent = state.performance ?
+      state.performance.label + ' ? MIDI ' + state.performance.pitch : 'No key held';
+    byId('midi-events').textContent = runtime.midi_port ?
+      'Sent: ' + (attacks.length ? attacks.map(event => noteName(event.pitch)).join(' ? ') : 'No notes yet') : '';
+    byId('tracker-fps').textContent = Number(state.tracking?.fps || 0).toFixed(0) + ' fps';
+    byId('tracking-status').textContent = state.tracking?.reason || 'Select an object';
+    drawKeys(state.grid);
+  } catch (error) {
+    byId('connection-title').textContent = 'Camera controls disconnected';
+  } finally {
+    setTimeout(poll, 80);
+  }
+}
+async function loadSettings() {
+  try {
+    const value = await request('/settings');
+    populate(value.magenta);
+    savedRevision = value.settings_revision;
+    loaded = true;
+    byId('play').disabled = false;
+  } catch (error) {
+    message(error.message, true);
+  }
+}
+
+let selecting=false,startPoint=null;
+const surface=byId('camera-surface'),previewImage=byId('camera-preview'),selectionBox=byId('selection-box');
+function setSelecting(value){
+  selecting=value;startPoint=null;selectionBox.hidden=true;
+  surface.classList.toggle('selecting',value);
+  byId('select-object').textContent=value?'Cancel selection':'Select object';
+  byId('camera-help').textContent=value?'Drag a tight rectangle around your object. Hold it still. Escape cancels.':'Move your object to steer the music. Select again if the target is lost.';
+}
+byId('select-object').addEventListener('click',()=>setSelecting(!selecting));
+byId('clear-object').addEventListener('click',async()=>{
+  setSelecting(false);
+  try{await request('/tracking',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'reset'})});byId('camera-help').textContent='Selection cleared. Jam may continue its accompaniment.';}
+  catch(error){byId('camera-help').textContent=error.message;}
+});
+function pointerPoint(event){
+  const rect=surface.getBoundingClientRect();
+  return {x:Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width)),y:Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height))};
+}
+function selectionRect(point){
+  return [Math.min(startPoint.x,point.x),Math.min(startPoint.y,point.y),Math.abs(point.x-startPoint.x),Math.abs(point.y-startPoint.y)];
+}
+surface.addEventListener('pointerdown',event=>{
+  if(!selecting||previewImage.hidden||event.button!==0)return;
+  event.preventDefault();surface.setPointerCapture(event.pointerId);
+  startPoint=pointerPoint(event);selectionBox.hidden=false;
+  Object.assign(selectionBox.style,{left:(startPoint.x*100)+'%',top:(startPoint.y*100)+'%',width:'0',height:'0'});
+});
+surface.addEventListener('pointermove',event=>{
+  if(!startPoint)return;
+  const [x,y,w,h]=selectionRect(pointerPoint(event));
+  Object.assign(selectionBox.style,{left:(x*100)+'%',top:(y*100)+'%',width:(w*100)+'%',height:(h*100)+'%'});
+});
+surface.addEventListener('pointerup',async event=>{
+  if(!startPoint)return;
+  const box=selectionRect(pointerPoint(event));
+  setSelecting(false);
+  if(box[2]<.01||box[3]<.01){byId('camera-help').textContent='Selection too small. Select object and draw a larger box.';return;}
+  try{
+    await request('/tracking',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'select',box})});
+    byId('camera-help').textContent='Object selected. OpenCV is acquiring the target.';
+  }catch(error){byId('camera-help').textContent='Selection failed: '+error.message;}
+});
+surface.addEventListener('pointercancel',()=>setSelecting(false));
+document.addEventListener('keydown',event=>{if(event.key==='Escape')setSelecting(false);});
+previewImage.addEventListener('dragstart',event=>event.preventDefault());
+function refreshPreview(){
+  if(document.hidden||startPoint){setTimeout(refreshPreview,250);return;}
+  previewImage.src='/preview.jpg?t='+Date.now();
+}
+previewImage.addEventListener('load',()=>{
+  previewImage.hidden=false;byId('preview-empty').hidden=true;byId('select-object').disabled=false;
+  surface.style.aspectRatio=previewImage.naturalWidth+'/'+previewImage.naturalHeight;
+  setTimeout(refreshPreview,83);
+});
+previewImage.addEventListener('error',()=>{
+  previewImage.hidden=true;byId('preview-empty').hidden=false;byId('select-object').disabled=true;
+  byId('preview-message').textContent='Camera preview unavailable · keep the app running';
+  setTimeout(refreshPreview,750);
+});
+refreshPreview();
+
+loadSettings();poll();
+</script></body></html>
